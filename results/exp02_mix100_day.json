@@ -1,0 +1,81 @@
+{
+  "name": "exp02_mix100_day",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "Lọc bỏ ảnh synthetic ban đêm (night=0) và 9 ảnh lỗi nhãn CARLA (synth_exclude.txt), giảm xuống 100 ảnh synth và lặp ảnh thật real=3 để cân bằng tỉ lệ thật/synth gần 1:1.",
+    "real": 3,
+    "synth": {
+      "count": 100,
+      "night": 0,
+      "exclude": "experiments/synth_exclude.txt"
+    },
+    "augment": {},
+    "offline": {},
+    "iterations": 400,
+    "imgsz": 480,
+    "freeze": 10
+  },
+  "train_images": {
+    "real": 90,
+    "synth": 100,
+    "augmented": 0
+  },
+  "device": "0",
+  "train_seconds": 103,
+  "labels": "ab6f962294c4",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 26,
+        "tp": 12,
+        "fp": 10,
+        "ap50": 45.0,
+        "recall": 46.2,
+        "precision": 54.5
+      },
+      "car": {
+        "support": 104,
+        "tp": 65,
+        "fp": 16,
+        "ap50": 67.7,
+        "recall": 62.5,
+        "precision": 80.2
+      },
+      "all": {
+        "support": 130,
+        "tp": 77,
+        "fp": 26,
+        "ap50": 56.4,
+        "recall": 59.2,
+        "precision": 74.8
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 25,
+        "fp": 0,
+        "ap50": 99.9,
+        "recall": 96.2,
+        "precision": 100.0
+      },
+      "car": {
+        "support": 22,
+        "tp": 22,
+        "fp": 0,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 100.0
+      },
+      "all": {
+        "support": 48,
+        "tp": 47,
+        "fp": 0,
+        "ap50": 100.0,
+        "recall": 97.9,
+        "precision": 100.0
+      }
+    }
+  }
+}

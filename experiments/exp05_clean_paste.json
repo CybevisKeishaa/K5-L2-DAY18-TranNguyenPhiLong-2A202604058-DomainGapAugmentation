@@ -1,0 +1,27 @@
+{
+  "note": "Lọc sạch 80 ảnh synthetic ban ngày có cả xe và người (night=0, min_car=1, loại toàn bộ ảnh xe buýt CARLA và nắp xe), kết hợp offline copy-paste lên ảnh thật (paste_car=2, paste_person=3, copies=2) để tăng mật độ người và xe cỡ nhỏ trên nền đường thật.",
+  "real": 4,
+  "synth": {"count": 80, "night": 0, "min_car": 1, "exclude": "experiments/synth_exclude_clean.txt"},
+  "augment": {
+    "fliplr": 0.5,
+    "hsv_h": 0.015,
+    "hsv_s": 0.4,
+    "hsv_v": 0.35,
+    "translate": 0.1,
+    "scale": 0.4,
+    "mosaic": 0.5
+  },
+  "offline": {
+    "copies": 2,
+    "apply_to": "real",
+    "paste_car": 2,
+    "paste_person": 3,
+    "brightness": 0.15,
+    "contrast": 0.15,
+    "blur": 0.4,
+    "jpeg": 25
+  },
+  "iterations": 800,
+  "imgsz": 480,
+  "freeze": 10
+}

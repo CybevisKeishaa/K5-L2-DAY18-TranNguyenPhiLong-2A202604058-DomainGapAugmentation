@@ -1,0 +1,17 @@
+{
+  "note": "Từ exp02_mix100_day, bật riêng augmentation đơn giản (fliplr, hsv, translate, scale) để thu hẹp chênh lệch màu sắc, ánh sáng và tỉ lệ kích thước vật thể mà chưa dùng ghép ảnh.",
+  "real": 3,
+  "synth": {"count": 100, "night": 0, "exclude": "experiments/synth_exclude.txt"},
+  "augment": {
+    "fliplr": 0.5,
+    "hsv_h": 0.015,
+    "hsv_s": 0.5,
+    "hsv_v": 0.4,
+    "translate": 0.1,
+    "scale": 0.5
+  },
+  "offline": {},
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10
+}

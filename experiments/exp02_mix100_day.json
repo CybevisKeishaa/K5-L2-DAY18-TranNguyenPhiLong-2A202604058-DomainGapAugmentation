@@ -1,0 +1,10 @@
+{
+  "note": "Lọc bỏ ảnh synthetic ban đêm (night=0) và 9 ảnh lỗi nhãn CARLA (synth_exclude.txt), giảm xuống 100 ảnh synth và lặp ảnh thật real=3 để cân bằng tỉ lệ thật/synth gần 1:1.",
+  "real": 3,
+  "synth": {"count": 100, "night": 0, "exclude": "experiments/synth_exclude.txt"},
+  "augment": {},
+  "offline": {},
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10
+}

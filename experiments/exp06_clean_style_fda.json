@@ -1,0 +1,26 @@
+{
+  "note": "So sánh với exp05: áp dụng đổi phong cách FDA (style=fda) kèm dán vật thể lên 80 ảnh synthetic sạch để chuyển tông màu và tần số thấp của CARLA gần với ảnh đường thật.",
+  "real": 4,
+  "synth": {"count": 80, "night": 0, "min_car": 1, "exclude": "experiments/synth_exclude_clean.txt"},
+  "augment": {
+    "fliplr": 0.5,
+    "hsv_h": 0.015,
+    "hsv_s": 0.4,
+    "hsv_v": 0.35,
+    "translate": 0.1,
+    "scale": 0.4,
+    "mosaic": 0.5
+  },
+  "offline": {
+    "copies": 1,
+    "apply_to": "synth",
+    "style": "fda",
+    "paste_car": 2,
+    "paste_person": 2,
+    "blur": 0.4,
+    "jpeg": 25
+  },
+  "iterations": 800,
+  "imgsz": 480,
+  "freeze": 10
+}

@@ -1,0 +1,98 @@
+{
+  "name": "exp06_clean_style_fda",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "So sánh với exp05: áp dụng đổi phong cách FDA (style=fda) kèm dán vật thể lên 80 ảnh synthetic sạch để chuyển tông màu và tần số thấp của CARLA gần với ảnh đường thật.",
+    "real": 4,
+    "synth": {
+      "count": 80,
+      "night": 0,
+      "min_car": 1,
+      "exclude": "experiments/synth_exclude_clean.txt"
+    },
+    "augment": {
+      "fliplr": 0.5,
+      "hsv_h": 0.015,
+      "hsv_s": 0.4,
+      "hsv_v": 0.35,
+      "translate": 0.1,
+      "scale": 0.4,
+      "mosaic": 0.5
+    },
+    "offline": {
+      "copies": 1,
+      "apply_to": "synth",
+      "style": "fda",
+      "paste_car": 2,
+      "paste_person": 2,
+      "blur": 0.4,
+      "jpeg": 25
+    },
+    "iterations": 800,
+    "imgsz": 480,
+    "freeze": 10
+  },
+  "train_images": {
+    "real": 120,
+    "synth": 80,
+    "augmented": 80
+  },
+  "device": "0",
+  "train_seconds": 143,
+  "labels": "ab6f962294c4",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 26,
+        "tp": 14,
+        "fp": 15,
+        "ap50": 34.4,
+        "recall": 53.8,
+        "precision": 48.3
+      },
+      "car": {
+        "support": 104,
+        "tp": 72,
+        "fp": 20,
+        "ap50": 72.1,
+        "recall": 69.2,
+        "precision": 78.3
+      },
+      "all": {
+        "support": 130,
+        "tp": 86,
+        "fp": 35,
+        "ap50": 53.2,
+        "recall": 66.2,
+        "precision": 71.1
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 26,
+        "fp": 1,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 96.3
+      },
+      "car": {
+        "support": 22,
+        "tp": 22,
+        "fp": 2,
+        "ap50": 99.6,
+        "recall": 100.0,
+        "precision": 91.7
+      },
+      "all": {
+        "support": 48,
+        "tp": 48,
+        "fp": 3,
+        "ap50": 99.8,
+        "recall": 100.0,
+        "precision": 94.1
+      }
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "name": "exp07_imgsz640_unfreeze",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "Tăng độ phân giải lên imgsz=640, mở khóa toàn bộ backbone (freeze=0) và tăng iterations=1200 trên tập 120 ảnh thật + 80 ảnh synthetic ban ngày sạch (loại xe buýt) cùng augmentation online (fliplr, hsv, scale, mosaic) để phát hiện tốt người và xe nhỏ ở xa.",
+    "real": 4,
+    "synth": {
+      "count": 80,
+      "night": 0,
+      "min_car": 1,
+      "exclude": "experiments/synth_exclude_clean.txt"
+    },
+    "augment": {
+      "fliplr": 0.5,
+      "hsv_h": 0.015,
+      "hsv_s": 0.4,
+      "hsv_v": 0.35,
+      "translate": 0.1,
+      "scale": 0.4,
+      "mosaic": 0.6
+    },
+    "offline": {},
+    "iterations": 1200,
+    "imgsz": 640,
+    "freeze": 0
+  },
+  "train_images": {
+    "real": 120,
+    "synth": 80,
+    "augmented": 0
+  },
+  "device": "0",
+  "train_seconds": 252,
+  "labels": "ab6f962294c4",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 26,
+        "tp": 12,
+        "fp": 5,
+        "ap50": 44.8,
+        "recall": 46.2,
+        "precision": 70.6
+      },
+      "car": {
+        "support": 104,
+        "tp": 66,
+        "fp": 15,
+        "ap50": 73.4,
+        "recall": 63.5,
+        "precision": 81.5
+      },
+      "all": {
+        "support": 130,
+        "tp": 78,
+        "fp": 20,
+        "ap50": 59.1,
+        "recall": 60.0,
+        "precision": 79.6
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 26,
+        "fp": 1,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 96.3
+      },
+      "car": {
+        "support": 22,
+        "tp": 21,
+        "fp": 3,
+        "ap50": 95.5,
+        "recall": 95.5,
+        "precision": 87.5
+      },
+      "all": {
+        "support": 48,
+        "tp": 47,
+        "fp": 4,
+        "ap50": 97.8,
+        "recall": 97.9,
+        "precision": 92.2
+      }
+    }
+  }
+}
