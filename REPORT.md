@@ -2,7 +2,7 @@
 
 Mã số: 2A202604058
 Link fork GitHub: https://github.com/CybevisKeishaa/K5-L2-DAY18-TranNguyenPhiLong-2A202604058-DomainGapAugmentation
-Nơi train và thiết bị (CPU/GPU): Máy cá nhân, GPU NVIDIA GeForce RTX 3050 Laptop (4 GB VRAM, CUDA)
+Nơi train và thiết bị (CPU/GPU): Máy cá nhân (GPU NVIDIA GeForce RTX 3050 Laptop, 4 GB VRAM) cho hai baseline và exp01–exp08; Kaggle (GPU NVIDIA Tesla T4) cho exp09–exp12
 
 ## 1. Dữ liệu và rà nhãn
 
@@ -93,6 +93,24 @@ Quá trình thử nghiệm đi theo nguyên tắc thay đổi có kiểm soát, 
    - *Kết quả:* AP50 thật nhảy vọt thêm `+4.5` điểm lên **63.6** — cao nhất toàn bộ quá trình (`car` **75.7**, `person` **51.5**, Recall **63.8%**, Precision **76.9%**).
    - *Soát ảnh `results/exp08_imgsz640_hist_augmented.jpg` và `results/exp08_imgsz640_hist_batch.jpg`:* Ảnh CARLA sau `hist` có bầu trời xanh sáng, mặt đường nhựa tương phản đậm và bóng râm sâu rất gần với ảnh đường phố California thật, không hề có quầng nhiễu màu, toàn bộ box giữ nguyên chính xác. Nhìn `results/exp08_imgsz640_hist_misses.jpg`, phần còn sót chủ yếu là người rất nhỏ (<10 px bề ngang) trong bóng tối sâu (`r015.jpg`, `r032.jpg`) và xe khuất phía sau xe khác (`r028.jpg`).
 
+9. **`exp09_hist2x_640` (Chạy trên Kaggle T4 — mở rộng lên toàn bộ 97 ảnh synth sạch, `copies=2` `style="hist"`, `real=6`, `mosaic=0.75`, `mixup=0.1`, `scale=0.5`, `iterations=1600`, `freeze=0`):**
+   - *Giả thuyết:* Nhân đôi số bản `hist` (`copies=2`, 194 bản chuyển màu) và kéo dài huấn luyện lên 1600 bước sẽ cải thiện thêm `person` và `car`.
+   - *Kết quả:* `car` đạt kỷ lục **77.3 AP50** (`+13.9` so với `real_only`, Recall `car` 72.1%), nhưng `person` tụt về **40.0** khiến AP50 chung còn **58.6**.
+   - *Phân tích & quyết định:* Dùng `copies=2` làm tổng ảnh mô phỏng (`97 + 194 = 291`) lấn át ảnh thật (`180`) kết hợp `1600` bước và `freeze=0` khiến lớp `person` bắt đầu overfit về ngoại hình người CARLA. Quyết định kiểm chứng trực tiếp bằng 3 lượt ablation song song trên Kaggle T4 (`exp10`–`exp12`).
+
+10. **`exp10_hist2x_freeze5` (Ablation từ `exp09`: chỉ đổi `freeze=5` thay vì `freeze=0`):**
+    - *Giả thuyết:* Giữ cố định 5 tầng trích xuất cạnh/kết cấu đầu tiên từ COCO sẽ kìm hãm overfit vào đồ họa CARLA khi train dài 1600 bước.
+    - *Kết quả:* Giữ nguyên kỷ lục `car` **77.3 AP50** và kéo `person` tăng từ `40.0` lên **42.9** (AP50 chung tăng lên **60.1**, `+1.5` so với `exp09`), xác nhận `freeze=5` tổng quát hóa tốt hơn `freeze=0` khi số bước dài và tỉ lệ synth cao.
+
+11. **`exp11_hist_real8_nomixup` (Tăng ảnh thật `real=8` = 240 ảnh, giảm `copies=1` = 97 bản `hist`, tắt `mixup`, giữ `mosaic=0.6`, `iterations=1600`):**
+    - *Giả thuyết:* Đưa tỉ trọng ảnh thật lên `55%` và tắt `mixup` (tránh làm mờ bóng người cỡ nhỏ) sẽ tăng độ chính xác trên ảnh thật.
+    - *Kết quả:* Precision tăng mạnh lên **81.7%** và Recall đạt **65.4%**, nhưng AP50 chung đạt **58.7** (`car` 75.4, `person` 42.0) — cho thấy kéo dài lên `1600` bước với `real=8` lặp lại 30 ảnh thật nhiều lần vẫn làm giảm nhẹ độ tổng quát hóa ở lớp `person` so với điểm dừng `1200` bước của `exp08`.
+
+12. **`exp12_hist_dayclear_640` (Lọc chặt nhất: chỉ 47 ảnh synth ban ngày trời quang không mưa `night=0`, `rain=0`, `fog=0`, `min_car=1`, `copies=2` `style="hist"`, `real=6`, `mosaic=0.6`, `iterations=1600`):**
+    - *Giả thuyết:* Loại hoàn toàn cả ảnh ban ngày có mưa/mây xám (`rain=1`) để chỉ giữ các khung nắng gắt `Town10HD`/`Town03` sát miền California nhất sẽ giảm báo động giả mạnh.
+    - *Kết quả:* AP50 thật đạt **61.8** (cao thứ nhì toàn bộ 12 thử nghiệm), `car` **75.8**, `person` **47.9**, đặc biệt **Precision vọt lên kỷ lục 87.2%** (`car` Precision 90.9%, `person` Precision 70.6%, tổng FP giảm sâu xuống chỉ còn 12).
+    - *Soát ảnh `results/exp12_hist_dayclear_640_augmented.jpg` và `results/exp12_hist_dayclear_640_misses.jpg`:* Các khung trời quang sau `hist` tái tạo ánh nắng và bóng đổ rất sắc nét; tuy nhiên việc chỉ giữ 47 ảnh synth gốc làm giảm độ đa dạng tư thế/bối cảnh người đi bộ so với 80 ảnh của `exp08` nên `person` AP50 dừng ở `47.9` (kém `exp08` 3.6 điểm).
+
 ## 4. Kết quả và kết luận
 
 > Dán bảng từ `python scripts/lab.py compare`. Ghi cấu hình đã chọn, chênh lệch AP50 so với `real_only` và một giới hạn của việc chọn cấu hình trên cùng 24 ảnh thật.
@@ -102,7 +120,11 @@ Quá trình thử nghiệm đi theo nguyên tắc thay đổi có kiểm soát, 
 | real_only | 30+0+0 | 400 | 480 | 10 | 50.6 | 63.4 | 37.9 | 53.8 | 69.3 | 81.2 |
 | synth_only | 0+448+0 | 400 | 480 | 10 | 28.5 | 44.3 | 12.8 | 26.9 | 79.5 | 97.0 |
 | exp08_imgsz640_hist | 120+80+80 | 1200 | 640 | 0 | 63.6 | 75.7 | 51.5 | 63.8 | 76.9 | 97.1 |
+| exp12_hist_dayclear_640 | 180+47+94 | 1600 | 640 | 0 | 61.8 | 75.8 | 47.9 | 63.1 | 87.2 | 96.8 |
+| exp10_hist2x_freeze5 | 180+97+194 | 1600 | 640 | 5 | 60.1 | 77.3 | 42.9 | 63.1 | 77.4 | 99.1 |
 | exp07_imgsz640_unfreeze | 120+80+0 | 1200 | 640 | 0 | 59.1 | 73.4 | 44.8 | 60.0 | 79.6 | 97.8 |
+| exp11_hist_real8_nomixup | 240+97+97 | 1600 | 640 | 0 | 58.7 | 75.4 | 42.0 | 65.4 | 81.7 | 98.7 |
+| exp09_hist2x_640 | 180+97+194 | 1600 | 640 | 0 | 58.6 | 77.3 | 40.0 | 64.6 | 77.1 | 97.2 |
 | exp02_mix100_day | 90+100+0 | 400 | 480 | 10 | 56.4 | 67.7 | 45.0 | 59.2 | 74.8 | 100.0 |
 | exp03_simple_aug | 90+100+0 | 400 | 480 | 10 | 56.2 | 74.0 | 38.5 | 60.0 | 72.2 | 100.0 |
 | exp04_adv_mosaic | 90+100+0 | 800 | 480 | 10 | 55.5 | 72.1 | 39.0 | 64.6 | 73.7 | 100.0 |
@@ -112,9 +134,9 @@ Quá trình thử nghiệm đi theo nguyên tắc thay đổi có kiểm soát, 
 
 **Cấu hình đã chọn:** **`exp08_imgsz640_hist`** (`experiments/exp08_imgsz640_hist.json`), kết hợp 120 lượt ảnh thật (`real=4`), 80 ảnh synthetic ban ngày sạch có cả xe và người (`night=0`, `min_car=1`, loại 23 ảnh lỗi/xe buýt bằng `experiments/synth_exclude_clean.txt`), 80 bản chuyển phong cách màu bằng histogram matching (`offline.style="hist"`, `copies=1`, `apply_to="synth"`), augmentation online (`fliplr=0.5`, `hsv`, `translate=0.1`, `scale=0.4`, `mosaic=0.6`), độ phân giải `imgsz=640`, mở khóa toàn bộ backbone `freeze=0` và `iterations=1200`.
 
-**Mức cải thiện so với baseline:** `exp08_imgsz640_hist` đạt **63.6 AP50** trên `test_real`, **tăng +13.0 điểm AP50 so với `real_only` (50.6)** và **tăng +35.1 điểm AP50 so với `synth_only` (28.5)**. Sự cải thiện diễn ra đồng đều ở cả hai lớp và mọi chỉ số: `car` tăng từ `63.4` lên **75.7** (`+12.3`), `person` tăng từ `37.9` lên **51.5** (`+13.6`), Recall tăng `+10.0` điểm phần trăm (`53.8% → 63.8%`) và Precision tăng `+7.6` điểm phần trăm (`69.3% → 76.9%`). Ba bài học cốt lõi rút ra từ chuỗi thực nghiệm là: (1) lọc đúng miền ảnh synthetic (bỏ ban đêm và loại khung xe buýt CARLA) kết hợp cân bằng tỉ lệ ảnh thật quyết định việc trộn dữ liệu có lợi hay có hại; (2) soi ảnh sau biến đổi giúp phát hiện sớm lỗi thị giác làm tụt AP50 như quầng cầu vồng của FDA và viền mờ của copy-paste người; (3) nâng `imgsz=640` + mở khóa backbone + `style="hist"` giải quyết đồng thời khoảng cách kích thước vật nhỏ và khoảng cách phân bố màu/tương phản.
+**Mức cải thiện so với baseline:** `exp08_imgsz640_hist` đạt **63.6 AP50** trên `test_real`, **tăng +13.0 điểm AP50 so với `real_only` (50.6)** và **tăng +35.1 điểm AP50 so với `synth_only` (28.5)**. Sự cải thiện diễn ra đồng đều ở cả hai lớp và mọi chỉ số: `car` tăng từ `63.4` lên **75.7** (`+12.3`), `person` tăng từ `37.9` lên **51.5** (`+13.6`), Recall tăng `+10.0` điểm phần trăm (`53.8% → 63.8%`) và Precision tăng `+7.6` điểm phần trăm (`69.3% → 76.9%`). Bốn bài học cốt lõi rút ra từ 12 lượt thực nghiệm là: (1) lọc đúng miền ảnh synthetic (bỏ ban đêm và loại khung xe buýt CARLA) kết hợp cân bằng tỉ lệ ảnh thật quyết định việc trộn dữ liệu có lợi hay có hại; (2) soi ảnh sau biến đổi giúp phát hiện sớm lỗi thị giác làm tụt AP50 như quầng cầu vồng của FDA và viền mờ của copy-paste người; (3) nâng `imgsz=640` + `style="hist"` giải quyết đồng thời khoảng cách kích thước vật nhỏ và khoảng cách phân bố màu/tương phản; (4) kéo dài lên `1600` bước hoặc lặp `copies=2` (`exp09`–`exp12`) tăng mạnh `car` (`77.3`) và Precision (`87.2%` ở `exp12`) nhưng lại làm suy giảm nhẹ lớp `person` so với điểm cân bằng ở `1200` bước của `exp08`.
 
 **Giới hạn của bằng chứng:**
-1. **Thiên lệch chọn cấu hình trên cùng 24 ảnh `test_real`:** Toàn bộ 8 thử nghiệm đều được so sánh và chọn lọc trên cùng một tập 24 ảnh thật (chỉ có 26 nhãn `person` và 104 nhãn `car`). Với mẫu nhỏ như vậy, chỉ cần thay đổi 1–2 dự đoán đúng/sai ở lớp `person` đã có thể làm AP50 `person` dao động 3–5 điểm; do đó mức tăng `+13.0` AP50 trên `test_real` có thể hơi lạc quan khi chuyển sang tập chấm riêng chưa từng thấy.
-2. **Chưa đo phương sai đa seed:** Các lượt so sánh chính đều chạy cố định ở `seed=0`; đổi seed sẽ thay đổi tập con 80/97 ảnh synthetic, ảnh tham chiếu dùng cho histogram matching và thứ tự mini-batch.
+1. **Thiên lệch chọn cấu hình trên cùng 24 ảnh `test_real`:** Toàn bộ 12 thử nghiệm đều được so sánh và chọn lọc trên cùng một tập 24 ảnh thật (chỉ có 26 nhãn `person` và 104 nhãn `car`). Với mẫu nhỏ như vậy, chỉ cần thay đổi 1–2 dự đoán đúng/sai ở lớp `person` đã có thể làm AP50 `person` dao động 3–5 điểm; do đó mức tăng `+13.0` AP50 trên `test_real` có thể hơi lạc quan khi chuyển sang tập chấm riêng chưa từng thấy.
+2. **Chưa đo phương sai đa seed:** Các lượt so sánh chính đều chạy cố định ở `seed=0`; đổi seed sẽ thay đổi tập con ảnh synthetic được rút mẫu, ảnh tham chiếu dùng cho histogram matching và thứ tự mini-batch.
 3. **Phạm vi miền dữ liệu và nguy cơ overfit khi `freeze=0`:** Do cả `real_train` và `test_real` đều là ảnh ban ngày trời khô ở California nên cấu hình tối ưu hiện tại thiên về điều kiện ban ngày (đã lọc `night=0`) và chưa kiểm chứng được khả năng tổng quát hóa trên ảnh đường ban đêm, mưa hoặc góc camera khác. Ngoài ra, việc mở khóa toàn bộ backbone (`freeze=0`) trên 30 ảnh thật gốc vẫn tiềm ẩn rủi ro khớp hơi sát đặc trưng màu sắc/góc quay của tập `real_train`, và mô hình vẫn còn xu hướng nhận nhầm người đi xe đạp thành `person` do kế thừa tiền huấn luyện COCO trong khi `real_train` không có mẫu âm người đi xe đạp.

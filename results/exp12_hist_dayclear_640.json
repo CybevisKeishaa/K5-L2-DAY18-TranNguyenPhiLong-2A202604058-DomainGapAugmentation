@@ -1,0 +1,96 @@
+{
+  "name": "exp12_hist_dayclear_640",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "Lọc chặt hơn chỉ giữ 47 ảnh synthetic ban ngày trời quang không mưa (night=0, rain=0, fog=0, min_car=1, loại xe buýt) kèm copies=2 histogram matching và real=6, mosaic=0.6, imgsz=640, freeze=0, iterations=1600.",
+    "real": 6,
+    "synth": {
+      "count": 47,
+      "night": 0,
+      "rain": 0,
+      "fog": 0,
+      "min_car": 1,
+      "exclude": "experiments/synth_exclude_clean.txt"
+    },
+    "augment": {
+      "fliplr": 0.5,
+      "hsv_h": 0.015,
+      "hsv_s": 0.4,
+      "hsv_v": 0.4,
+      "translate": 0.1,
+      "scale": 0.5,
+      "mosaic": 0.6
+    },
+    "offline": {
+      "copies": 2,
+      "apply_to": "synth",
+      "style": "hist"
+    },
+    "iterations": 1600,
+    "imgsz": 640,
+    "freeze": 0
+  },
+  "train_images": {
+    "real": 180,
+    "synth": 47,
+    "augmented": 94
+  },
+  "device": "0",
+  "train_seconds": 242,
+  "labels": "ab6f962294c4",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 26,
+        "tp": 12,
+        "fp": 5,
+        "ap50": 47.9,
+        "recall": 46.2,
+        "precision": 70.6
+      },
+      "car": {
+        "support": 104,
+        "tp": 70,
+        "fp": 7,
+        "ap50": 75.8,
+        "recall": 67.3,
+        "precision": 90.9
+      },
+      "all": {
+        "support": 130,
+        "tp": 82,
+        "fp": 12,
+        "ap50": 61.8,
+        "recall": 63.1,
+        "precision": 87.2
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 24,
+        "fp": 2,
+        "ap50": 98.7,
+        "recall": 92.3,
+        "precision": 92.3
+      },
+      "car": {
+        "support": 22,
+        "tp": 21,
+        "fp": 5,
+        "ap50": 94.9,
+        "recall": 95.5,
+        "precision": 80.8
+      },
+      "all": {
+        "support": 48,
+        "tp": 45,
+        "fp": 7,
+        "ap50": 96.8,
+        "recall": 93.8,
+        "precision": 86.5
+      }
+    }
+  }
+}

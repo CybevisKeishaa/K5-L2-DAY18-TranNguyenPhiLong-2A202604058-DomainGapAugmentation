@@ -1,0 +1,29 @@
+{
+  "note": "Lọc chặt hơn chỉ giữ 47 ảnh synthetic ban ngày trời quang không mưa (night=0, rain=0, fog=0, min_car=1, loại xe buýt) kèm copies=2 histogram matching và real=6, mosaic=0.6, imgsz=640, freeze=0, iterations=1600.",
+  "real": 6,
+  "synth": {
+    "count": 47,
+    "night": 0,
+    "rain": 0,
+    "fog": 0,
+    "min_car": 1,
+    "exclude": "experiments/synth_exclude_clean.txt"
+  },
+  "augment": {
+    "fliplr": 0.5,
+    "hsv_h": 0.015,
+    "hsv_s": 0.4,
+    "hsv_v": 0.4,
+    "translate": 0.1,
+    "scale": 0.5,
+    "mosaic": 0.6
+  },
+  "offline": {
+    "copies": 2,
+    "apply_to": "synth",
+    "style": "hist"
+  },
+  "iterations": 1600,
+  "imgsz": 640,
+  "freeze": 0
+}

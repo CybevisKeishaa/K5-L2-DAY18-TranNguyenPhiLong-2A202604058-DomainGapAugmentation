@@ -1,0 +1,95 @@
+{
+  "name": "exp10_hist2x_freeze5",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "So sánh trực tiếp với exp09: giữ nguyên dữ liệu và augmentation nhưng đổi freeze=5 (giữ cố định 5 tầng trích xuất cạnh/kết cấu đầu tiên từ COCO, chỉ tinh chỉnh tầng sâu và head) để giảm nguy cơ overfit vào kết cấu đồ họa CARLA.",
+    "real": 6,
+    "synth": {
+      "count": 97,
+      "night": 0,
+      "min_car": 1,
+      "exclude": "experiments/synth_exclude_clean.txt"
+    },
+    "augment": {
+      "fliplr": 0.5,
+      "hsv_h": 0.015,
+      "hsv_s": 0.45,
+      "hsv_v": 0.45,
+      "translate": 0.1,
+      "scale": 0.5,
+      "mosaic": 0.75,
+      "mixup": 0.1
+    },
+    "offline": {
+      "copies": 2,
+      "apply_to": "synth",
+      "style": "hist"
+    },
+    "iterations": 1600,
+    "imgsz": 640,
+    "freeze": 5
+  },
+  "train_images": {
+    "real": 180,
+    "synth": 97,
+    "augmented": 194
+  },
+  "device": "0",
+  "train_seconds": 238,
+  "labels": "ab6f962294c4",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 26,
+        "tp": 13,
+        "fp": 12,
+        "ap50": 42.9,
+        "recall": 50.0,
+        "precision": 52.0
+      },
+      "car": {
+        "support": 104,
+        "tp": 69,
+        "fp": 12,
+        "ap50": 77.3,
+        "recall": 66.3,
+        "precision": 85.2
+      },
+      "all": {
+        "support": 130,
+        "tp": 82,
+        "fp": 24,
+        "ap50": 60.1,
+        "recall": 63.1,
+        "precision": 77.4
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 25,
+        "fp": 1,
+        "ap50": 99.7,
+        "recall": 96.2,
+        "precision": 96.2
+      },
+      "car": {
+        "support": 22,
+        "tp": 21,
+        "fp": 4,
+        "ap50": 98.4,
+        "recall": 95.5,
+        "precision": 84.0
+      },
+      "all": {
+        "support": 48,
+        "tp": 46,
+        "fp": 5,
+        "ap50": 99.1,
+        "recall": 95.8,
+        "precision": 90.2
+      }
+    }
+  }
+}

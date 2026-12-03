@@ -1,0 +1,27 @@
+{
+  "note": "Tăng tỉ trọng ảnh thật lên real=8 (240 thật vs 97 synth + 97 bản hist = 55% thật), tắt mixup để tránh làm mờ người đi bộ cỡ nhỏ, giữ mosaic=0.6, scale=0.5, imgsz=640, freeze=0, iterations=1600.",
+  "real": 8,
+  "synth": {
+    "count": 97,
+    "night": 0,
+    "min_car": 1,
+    "exclude": "experiments/synth_exclude_clean.txt"
+  },
+  "augment": {
+    "fliplr": 0.5,
+    "hsv_h": 0.015,
+    "hsv_s": 0.4,
+    "hsv_v": 0.4,
+    "translate": 0.1,
+    "scale": 0.5,
+    "mosaic": 0.6
+  },
+  "offline": {
+    "copies": 1,
+    "apply_to": "synth",
+    "style": "hist"
+  },
+  "iterations": 1600,
+  "imgsz": 640,
+  "freeze": 0
+}

@@ -1,0 +1,28 @@
+{
+  "note": "So sánh trực tiếp với exp09: giữ nguyên dữ liệu và augmentation nhưng đổi freeze=5 (giữ cố định 5 tầng trích xuất cạnh/kết cấu đầu tiên từ COCO, chỉ tinh chỉnh tầng sâu và head) để giảm nguy cơ overfit vào kết cấu đồ họa CARLA.",
+  "real": 6,
+  "synth": {
+    "count": 97,
+    "night": 0,
+    "min_car": 1,
+    "exclude": "experiments/synth_exclude_clean.txt"
+  },
+  "augment": {
+    "fliplr": 0.5,
+    "hsv_h": 0.015,
+    "hsv_s": 0.45,
+    "hsv_v": 0.45,
+    "translate": 0.1,
+    "scale": 0.5,
+    "mosaic": 0.75,
+    "mixup": 0.1
+  },
+  "offline": {
+    "copies": 2,
+    "apply_to": "synth",
+    "style": "hist"
+  },
+  "iterations": 1600,
+  "imgsz": 640,
+  "freeze": 5
+}
